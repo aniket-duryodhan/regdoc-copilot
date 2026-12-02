@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What does XEVMPD stand for?",
+    "expectedKeywords": ["EudraVigilance", "Medicinal Product Dictionary"]
+  },
+  {
+    "question": "Which article of Regulation (EC) No 726/2004 requires marketing authorisation holders to submit information on medicinal products?",
+    "expectedKeywords": ["Article 57"]
+  },
+  {
+    "question": "What is the capital of France?",
+    "expectNotFound": true
+  }
+]
