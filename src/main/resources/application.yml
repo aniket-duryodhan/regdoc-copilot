@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: regdoc-copilot
+  datasource:
+    url: jdbc:postgresql://localhost:5432/regdoc
+    username: regdoc
+    password: regdoc
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.1
+      embedding:
+        options:
+          model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+
+regdoc:
+  retrieval:
+    top-k: 5
+    similarity-threshold: 0.5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
